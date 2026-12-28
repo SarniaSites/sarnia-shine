@@ -60,8 +60,8 @@ html[data-pt="wipe"]::view-transition-new(root) { animation: pt-wipe .6s cubic-b
 /* headline, line by line from behind a mask: <h1 data-lines><span class="ln"><span>Used cars.</span></span>... */
 .ln { display: block; overflow: hidden; padding-block: .06em .12em; margin-block: -.06em -.12em; }
 .ln > span { display: inline-block; }
-.js [data-lines] .ln > span { transform: translateY(115%); transition: transform var(--t) var(--ease); transition-delay: calc(var(--i, 0) * .09s); }
-.js [data-lines].in .ln > span { transform: none; }
+.ln > span { animation: line-up .85s var(--ease) .1s both; } .ln:nth-child(2) > span { animation-delay: .2s; } .ln:nth-child(3) > span { animation-delay: .3s; }
+@keyframes line-up { from { transform: translateY(115%); } }
 /* a block rises a little; put data-rise on the parent of a row with data-stagger to stagger its children */
 .js [data-rise] { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * .08s); }
 .js [data-rise].in { opacity: 1; transform: none; }
@@ -79,7 +79,7 @@ html[data-pt="wipe"]::view-transition-new(root) { animation: pt-wipe .6s cubic-b
 .js [data-draw].in :is(path, line, polyline, circle, rect) { stroke-dashoffset: 0; }
 /* the hero photo settles into place on load */
 .settle { animation: settle 1.8s var(--ease) both; }
-@keyframes settle { from { transform: scale(1.07); } }
+@keyframes settle { from { transform: scale(1.035); } }
 
 /* 4. EDGES. Cut the bottom of a photo or band to the brand's shape, so the motif joins sections.
    Draw images/brand/edge.svg: ONE repeat of the shape (a slate, a wave, a roof pitch, a brick step), solid where the NEXT section's
@@ -272,3 +272,14 @@ blockquote { font-family: "Gabarito"; font-weight: 600; text-wrap: pretty; lette
 .foot a:not(.credit) { display: inline-flex; min-height: 40px; align-items: center; } .foot a:not(.credit):hover span, .foot nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .art { width: 100%; height: auto; fill: #fff; } .art polygon:last-child:not(.gone) { fill: var(--gold); }
 @media (max-width: 379px) { .logo { gap: 9px; } .logo-mark { height: 40px; } .logo-word { height: 29px; } .hero h1 { font-size: 2.75rem; } }
+
+/* hero entrance: headline, then the words under it, then the buttons, while the house draws pane by pane.
+   All CSS, so it never waits for the script. .vt = we came from another page of the site and that change is the animation */
+.settle { transform-origin: 60% 100%; }
+.hero .place, .hero .say, .hero .btns, .top p { animation: hero-in .7s var(--ease) .4s both; } .hero .say { animation-delay: .48s; } .hero .btns { animation-delay: .58s; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(14px); } }
+.linehouse path { transition-duration: .7s !important; transition-timing-function: cubic-bezier(.5, 0, .2, 1) !important; transition-delay: calc(var(--i) * .32s) !important; }
+.hero .linehouse path { stroke-dashoffset: 0; transition: none !important; animation: pane-draw .7s cubic-bezier(.5, 0, .2, 1) calc(.6s + var(--i) * .32s) both; }
+@keyframes pane-draw { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } }
+.vt :is(.ln > span, .settle, .hero .place, .hero .say, .hero .btns, .top p), .vt .hero .linehouse path { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ln > span, .settle, .hero :is(.place, .say, .btns, .linehouse path), .top p { animation: none; } }
