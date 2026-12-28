@@ -1,5 +1,5 @@
 // The words and the sections. Each page is a function that returns its body.
-import { house, house365, outline, icon } from './parts.mjs';
+import { house, ovenHouse, outline, icon } from './parts.mjs';
 
 const WA = 'https://wa.me/447911752110', REVIEW = 'https://g.page/r/CYGBX1AR7mVnEBM/review';
 const go = (href, text, attr = '') => `<a class="go" href="${href}"${attr}><span>${text}</span>${icon('arrow')}</a>`;
@@ -59,13 +59,8 @@ export const home = (c) => `
   </div>
 </div></section>
 
-<section class="sec on-gold"><div class="wrap grid gap-10 md:grid-cols-[1fr_.85fr] lg:gap-24 items-center">
-  <div><h2>156 ovens in 2026. We want 365 in 2027.</h2>
-  <p class="lede mt-6">Each pane in this house is one oven. The dark ones are done.</p>
-  <p class="mt-4 max-w-[34rem]">£5 from every oven clean goes to charity. In 2026 that came to £780 for Margo’s Marvelous Mind. In 2027 it goes to Little Buttons Preschool, and a full house would be worth £1,825 to them.</p>
-  <p class="mt-6">${go(c.to('ovens') + '#prices', 'Add yours')}</p></div>
-  <div class="max-w-[270px] mx-auto w-full md:max-w-[440px]">${house365()}</div>
-</div></section>
+<section class="on-gold py-10 md:py-14"><div class="wrap flex items-center justify-center gap-6 md:gap-16"><div class="w-[42%] max-w-[300px] shrink-0">${ovenHouse()}</div>
+  <h2><span class="block font-extrabold text-[clamp(4.5rem,13vw,10rem)] leading-[.85]">156</span><span class="block mt-2 md:mt-4 text-[clamp(1.35rem,3.4vw,2.6rem)]">ovens cleaned in 2026</span></h2></div></section>
 
 <section class="bleed">
   <div class="txt"><h2>What it costs</h2>
@@ -160,7 +155,7 @@ ${top(c, { photo: 'work/oven-154-racks', vt: 'ovens', h1: 'Oven and hob cleaning
   <div class="lg:col-span-7 grid grid-cols-2 gap-3 md:gap-4 items-start"><div class="ph h-[clamp(230px,32vw,440px)]"><div class="h-full" data-wipe="left">${c.img('work/range-127', 'A range oven with the light on, clean racks and a clean base')}</div></div><div class="ph h-[clamp(230px,32vw,440px)] mt-10 md:mt-16"><div class="h-full" data-wipe="up">${c.img('work/aga-134', 'A dark green range cooker with both oven doors open')}</div></div></div>
   <div class="lg:col-span-5 lg:pl-8"><h2>Ranges are our favourites</h2><p class="mt-5">Four doors, two or three ovens and a lot of hinges. No. 127 is on the left with the light on. No. 134, the green one, came up well too.</p><div class="mt-8">${quote('To say I’m pleased with my oven clean would be an understatement- it looks brand new', 'Jo K.')}</div></div>
 </div></section>
-<section class="sec on-mist"><div class="wrap grid gap-10 md:grid-cols-[.7fr_1fr] lg:gap-20 items-center"><div class="max-w-[260px] w-full mx-auto md:max-w-[360px]">${house365()}</div><div><h2>£5 an oven, for Little Buttons Preschool</h2><p class="lede mt-5">We cleaned 156 ovens in 2026 and gave £780 to Margo’s Marvelous Mind.</p><p class="mt-4 max-w-[34rem]">For 2027 we’re after 365, which is one a day. Every booking puts £5 towards Little Buttons Preschool. If we fill the house, that’s £1,825.</p></div></div></section>
+<section class="sec on-mist"><div class="wrap grid gap-10 md:grid-cols-[.7fr_1fr] lg:gap-20 items-center"><div class="max-w-[260px] w-full mx-auto md:max-w-[360px]">${ovenHouse()}</div><div><h2>£5 an oven, for Little Buttons Preschool</h2><p class="lede mt-5">We cleaned 156 ovens in 2026 and gave £780 to Margo’s Marvelous Mind.</p><p class="mt-4 max-w-[34rem]">In 2027 every booking puts £5 towards Little Buttons Preschool.</p></div></div></section>
 ${end(c, 'Get your oven in the book', 'Send us a photo of it. We’ll tell you which price it is and when we can come.', 'oven', 'Hi, I’d like to book an oven clean. Here’s a photo: ')}`;
 
 /* ------------------------------------------------------------------ end of tenancy */

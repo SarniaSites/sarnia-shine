@@ -12,13 +12,13 @@ export const PANES = ['0,225 306,0 306,330 67,330 67,283 0,283', '340,0 646,225 
 export const house = (cls = '', missing = -1) => `<svg class="${cls}" viewBox="0 0 646 630" aria-hidden="true">${PANES.map((p, i) => `<polygon points="${p}"${i === missing ? ' class="gone"' : ''}/>`).join('')}</svg>`;
 export const outline = (cls = '') => `<svg class="linehouse ${cls}" viewBox="-4 -4 654 638" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true" data-draw>${PANES.map((p, i) => `<path pathLength="1" style="--i:${i}" d="M${p.split(' ').join('L')}Z"/>`).join('')}</svg>`;
 
-// A house built from exactly 365 panes, one for every oven they want to clean in 2027. The first 156 are filled: that is 2026
-export const house365 = () => {
-  const rows = []; for (let w = 1; w <= 21; w += 2) rows.push(w); rows.push(23); for (let i = 0; i < 13; i++) rows.push(17);
-  const total = rows.reduce((a, b) => a + b, 0); if (total !== 365) throw new Error('panes: ' + total);
+// A house built from exactly 156 panes, one for each oven cleaned in 2026. They fill in from the ground up
+export const ovenHouse = () => {
+  const rows = [1, 3, 5, 7, 9, 11, 13, 15, 17, 15, 15, 15, 15, 15];
+  if (rows.reduce((a, b) => a + b, 0) !== 156) throw new Error('panes do not add up to 156');
   let n = 0; const out = [];
-  for (let r = rows.length - 1; r >= 0; r--) for (let c = 0; c < rows[r]; c++) { n++; out.push(`<rect x="${((23 - rows[r]) / 2 + c) * 10 + 1}" y="${r * 10 + 1}" width="8" height="8"${n <= 156 ? ` class="done" style="--n:${n}"` : ''}/>`); }
-  return `<svg class="year" viewBox="0 0 230 250" role="img" aria-label="A house made of 365 small window panes. 156 are filled in, one for each oven cleaned in 2026." data-fill>${out.join('')}</svg>`;
+  for (let r = rows.length - 1; r >= 0; r--) for (let c = 0; c < rows[r]; c++) out.push(`<rect x="${((17 - rows[r]) / 2 + c) * 10 + 1}" y="${r * 10 + 1}" width="8" height="8" class="done" style="--n:${++n}"/>`);
+  return `<svg class="year" viewBox="0 0 170 140" role="img" aria-label="A house made of 156 small window panes, one for each oven cleaned in 2026" data-fill>${out.join('')}</svg>`;
 };
 
 const I = {

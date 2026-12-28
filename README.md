@@ -17,7 +17,7 @@ First-draft website for Sarnia Shine, Aaron and Kirsty Harvey-Angell's cleaning 
 
 **Fonts:** Gabarito (headings, close to the logo's round heavy capitals) and Golos Text. Both self-hosted, OFL licences in `assets/fonts`.
 
-**Motif:** the house split into four window panes, straight from the logo. It is the shape of the services on the home page, the roofline under each hero, the page change, the button fill, the menu opening, the list markers, the slider handle, the owners' portrait (one face per pane), the outline drawings, the 404 page and the favicon. The 365-pane house on Home and Ovens has exactly 365 panes, with 156 filled for the ovens done in 2026.
+**Motif:** the house split into four window panes, straight from the logo. It is the shape of the services on the home page, the roofline under each hero, the page change, the button fill, the menu opening, the list markers, the slider handle, the owners' portrait (one face per pane), the outline drawings, the 404 page and the favicon. The house on Home and Ovens has exactly 156 panes, one for each oven done in 2026.
 
 **Logo:** traced to SVG from the Facebook profile picture. Same letters and drawing, without the gold ring. In the header the name sits beside the house instead of under it.
 
@@ -78,7 +78,7 @@ Facts come from the Facebook pack and, at Toby's request, from sarniashine.gg as
 - [ ] Switch the form to the client's email and activate FormSubmit
 - [ ] Confirm phone and email, and get the wording of the services and prices signed off
 - [ ] Move over the privacy policy and terms from their current site
-- [ ] Update "in 2026" and the 156 panes as 2027 goes on (`src/parts.mjs`)
+- [ ] Update the 156 ovens and their panes when there is a new yearly total (`src/parts.mjs`)
 - [ ] Optional: transfer the repo to their own GitHub
 
 Source: built from the Facebook pack in `_fb-pack/`, which is not published on the live site.
