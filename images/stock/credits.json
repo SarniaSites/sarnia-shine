@@ -1,0 +1,72 @@
+{
+ "pale-room": {
+  "source": "https://images.unsplash.com/photo-1513694203232-719a280e022f",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "parquet-living-room": {
+  "source": "https://images.unsplash.com/photo-1493809842364-78817add7ffb",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "office-plants": {
+  "source": "https://images.unsplash.com/photo-1604328698692-f76ea9498e76",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "office-meeting-table": {
+  "source": "https://images.unsplash.com/photo-1497366811353-6870744d04b2",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "bedroom-lamp": {
+  "source": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "white-bathroom": {
+  "source": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "kitchen-lemons": {
+  "source": "https://images.unsplash.com/photo-1556911220-bff31c812dba",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "vacuum-confetti": {
+  "source": "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "greyhound": {
+  "alt": "Greyhound being stroked, dark",
+  "source": "https://unsplash.com/photos/RmuJbMY0u-4",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "boxes-window": {
+  "alt": "Packed moving boxes by a window",
+  "source": "https://unsplash.com/photos/bV7WI-AeiTA",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "hedges": {
+  "alt": "View between tall clipped hedges",
+  "source": "https://unsplash.com/photos/aw924NsuMrY",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "strimmer": {
+  "alt": "Gardener using a strimmer",
+  "source": "https://unsplash.com/photos/ppTZiBwULsw",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "wheelbarrow": {
+  "alt": "Wheelbarrow in a flower garden",
+  "source": "https://unsplash.com/photos/wfqsRJZjXP0",
+  "licence": "Unsplash",
+  "stock": true
+ }
+}
